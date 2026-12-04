@@ -42,6 +42,16 @@ export const useUI = create<UIState>((set) => ({
   setShareOpen: (shareOpen) => set({ shareOpen }),
 }));
 
+import { MAX_SEATS } from "./demo-table";
+
+/**
+ * Number of slots around the table: the occupied places plus up to 2 empty
+ * "invitation" seats while there is room. Must match TableScene.
+ */
+export function slotCount(places: number): number {
+  return places + Math.max(0, Math.min(2, MAX_SEATS - places));
+}
+
 /** Seat angle for index i of n seats. Seat 0 faces the default camera (+z). */
 export function seatAngle(i: number, n: number): number {
   return (i / Math.max(1, n)) * Math.PI * 2;

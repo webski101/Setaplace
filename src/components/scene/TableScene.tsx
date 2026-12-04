@@ -3,7 +3,7 @@ import { Suspense, useMemo } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
-import { seatAngle, useUI } from "@/lib/store";
+import { seatAngle, slotCount, useUI } from "@/lib/store";
 import { MAX_SEATS } from "@/lib/demo-table";
 import { CameraRig } from "./CameraRig";
 import { Centerpiece, Chair, DiningTable, Room } from "./Furniture";
@@ -39,8 +39,8 @@ function Contents() {
 
   const n = table.places.length;
   // Show up to 2 empty seats as invitations while there is room.
-  const emptyCount = Math.max(0, Math.min(2, MAX_SEATS - n));
-  const totalSlots = n + emptyCount;
+  const totalSlots = slotCount(n);
+  const emptyCount = totalSlots - n;
 
   const emptyAngles = useMemo(
     () => Array.from({ length: emptyCount }, (_, k) => seatAngle(n + k, totalSlots)),

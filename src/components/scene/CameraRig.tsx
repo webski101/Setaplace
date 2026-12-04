@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { seatAngle, useUI } from "@/lib/store";
+import { seatAngle, slotCount, useUI } from "@/lib/store";
 
 const OVERVIEW_POS = new THREE.Vector3(0, 4.3, 6.1);
 
@@ -31,7 +31,7 @@ export function CameraRig() {
     const n = table.places.length;
     const idx = table.places.findIndex((p) => p.id === selectedId);
     if (idx >= 0) {
-      const a = seatAngle(idx, n);
+      const a = seatAngle(idx, slotCount(n));
       // Stand just outside the chair, looking inward at the place.
       const r = 4.3;
       goalPos.current = new THREE.Vector3(Math.sin(a) * r, 2.35, Math.cos(a) * r);
