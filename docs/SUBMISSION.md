@@ -15,8 +15,8 @@ SetAPlace is a shareable 3D gratitude dinner table. You choose someone you're th
 - Web-optimised output (meshopt compression, sensible face limits)
 
 **Links:**
-- Live demo: <LIVE_URL>
-- Public repo: <REPO_URL>
+- Live demo: https://setaplace.vercel.app
+- Public repo: <to be added once the GitHub repo is created>
 - Demo video: <VIDEO_URL>
 
 **Team:** solo — Chisom Mmadubuike

@@ -35,7 +35,7 @@ export function CameraRig() {
       // Stand just outside the chair, looking inward at the place.
       const r = 4.3;
       goalPos.current = new THREE.Vector3(Math.sin(a) * r, 2.35, Math.cos(a) * r);
-      goalTarget.current = new THREE.Vector3(Math.sin(a) * 1.25, 1.05, Math.cos(a) * 1.25);
+      goalTarget.current = new THREE.Vector3(Math.sin(a) * 1.0, 1.0, Math.cos(a) * 1.0);
     } else {
       goalPos.current = OVERVIEW_POS.clone();
       goalTarget.current = OVERVIEW_TARGET.clone();

@@ -91,7 +91,7 @@ function Contents() {
               hovered={hoveredId === p.id}
               onSelect={() => select(selectedId === p.id ? null : p.id)}
               onHover={(h) => useUI.getState().hover(h ? p.id : null)}
-              showLabel={labels}
+              showLabel={labels && !selectedId}
               labelLift={0}
             />
             <Chair angle={a} color={p.color} />

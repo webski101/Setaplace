@@ -4,7 +4,7 @@
 
 Built for the **Tripo Hackathon @ UCLA — "Gratitude in Every Dimension"**, Track 1 (Tripo API Challenge).
 
-- Live app: _see submission_ 
+- Live app: https://setaplace.vercel.app
 - Stack: Next.js 16 (App Router) · React Three Fiber / drei · Three.js · Zustand · Vercel
 
 ## Demo steps (for judges)

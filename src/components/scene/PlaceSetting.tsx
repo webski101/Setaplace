@@ -19,6 +19,8 @@ interface Props {
   labelLift?: number;
 }
 
+const FIGURINE_Z = 0.66;
+
 function Cutlery({ x, flip = false }: { x: number; flip?: boolean }) {
   const metal = <meshStandardMaterial color="#d9d9d9" metalness={0.9} roughness={0.2} />;
   return (
@@ -125,13 +127,13 @@ export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHove
         <Cutlery x={0.47} flip />
 
         {/* glass */}
-        <mesh position={[0.36, TABLE_TOP_Y + 0.09, 0.66]}>
+        <mesh position={[-0.36, TABLE_TOP_Y + 0.09, 0.66]}>
           <cylinderGeometry args={[0.045, 0.035, 0.16, 24, 1, true]} />
           <meshPhysicalMaterial color="#ffffff" transmission={0.9} transparent opacity={0.35} roughness={0.05} thickness={0.01} side={THREE.DoubleSide} />
         </mesh>
 
         {/* folded place card */}
-        <group position={[0, TABLE_TOP_Y, 0.6]}>
+        <group position={[0, TABLE_TOP_Y, 0.3]}>
           <mesh position={[0, 0.07, 0.012]} rotation-x={-0.18} castShadow>
             <planeGeometry args={[0.3, 0.18]} />
             <meshStandardMaterial map={cardTex} side={THREE.DoubleSide} roughness={0.8} />
@@ -153,13 +155,13 @@ export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHove
           );
         })}
 
-        {/* the person's figurine, facing the centre of the table */}
-        <group position={[0, TABLE_TOP_Y, 1.64]} rotation-y={0}>
+        {/* the person's figurine stands on the table across from their plate, facing outward toward the viewer */}
+        <group position={[0, TABLE_TOP_Y, FIGURINE_Z]} rotation-y={0}>
           <GlbModel url={figUrl} size={0.78} fit="height" fallback={<GlbModel url={placeholderFigurine(place.name)} size={0.78} />} />
         </group>
 
         {showLabel && (
-          <Html position={[0, TABLE_TOP_Y + 1.02 + labelLift, 1.64]} center distanceFactor={6} zIndexRange={[12, 0]} style={{ pointerEvents: "none" }}>
+          <Html position={[0, TABLE_TOP_Y + 1.3 + labelLift, FIGURINE_Z]} center distanceFactor={6} zIndexRange={[12, 0]} style={{ pointerEvents: "none" }}>
             <div className={`place-label ${selected ? "is-selected" : ""}`} style={{ borderColor: place.color }}>
               <span className="place-label-name">{place.name}</span>
               <span className="place-label-rel">{place.relation}</span>
