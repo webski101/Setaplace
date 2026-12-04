@@ -17,7 +17,7 @@ const RULES: Rule[] = [
   { keywords: ["lunch", "school bag", "packed"], label: "Lunch box", prompt: "a small metal school lunch box with a handle, slightly worn, cheerful colours" },
   { keywords: ["bicycle", "bike", "cycle"], label: "Bicycle", prompt: "a vintage children's bicycle with a little bell and basket" },
   { keywords: ["book", "read", "story", "stories", "homework", "study", "taught me to read"], label: "Storybook", prompt: "an open storybook with a ribbon bookmark, warm paper pages" },
-  { keywords: ["school", "fees", "university", "college", "graduation", "graduate"], label: "Graduation cap", prompt: "a graduation mortarboard cap with a tassel resting on a rolled diploma" },
+  { keywords: ["fees", "university", "college", "graduation", "graduate"], label: "Graduation cap", prompt: "a graduation mortarboard cap with a tassel resting on a rolled diploma" },
   { keywords: ["cook", "cooking", "kitchen", "jollof", "food", "meal", "soup", "stew", "pot", "rice"], label: "Cooking pot", prompt: "a round aluminium cooking pot with a lid, steaming, West African kitchen style" },
   { keywords: ["radio"], label: "Radio", prompt: "a retro wooden tabletop radio with round dials and a speaker grille" },
   { keywords: ["music", "song", "sing", "guitar", "piano", "drum"], label: "Music note", prompt: "a small acoustic guitar leaning on a tiny wooden stool" },
@@ -39,7 +39,7 @@ const RULES: Rule[] = [
   { keywords: ["tea", "coffee", "cup"], label: "Teacup", prompt: "a delicate floral teacup on a saucer" },
   { keywords: ["hug", "love", "heart", "kind", "smile", "laugh"], label: "Heart", prompt: "a smooth carved wooden heart on a tiny stand" },
   { keywords: ["travel", "abroad", "airport", "plane", "flight"], label: "Suitcase", prompt: "a vintage leather suitcase with travel stickers" },
-  { keywords: ["house", "home", "built", "roof"], label: "Little house", prompt: "a tiny cosy house with a warm glowing window" },
+  { keywords: ["house", "built", "roof"], label: "Little house", prompt: "a tiny cosy house with a warm glowing window" },
 ];
 
 const FALLBACK: Rule[] = [
@@ -49,13 +49,22 @@ const FALLBACK: Rule[] = [
 
 export function deriveMemoryObjects(memory: string, max = 2): { label: string; prompt: string }[] {
   const text = ` ${memory.toLowerCase()} `;
-  const hits: Rule[] = [];
+  const esc = (k: string) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const scored: { rule: Rule; at: number }[] = [];
   for (const rule of RULES) {
-    if (rule.keywords.some((k) => text.includes(` ${k} `) || text.includes(`${k},`) || text.includes(`${k}.`) || text.includes(` ${k}`))) {
-      hits.push(rule);
+    let at = -1;
+    for (const k of rule.keywords) {
+      // Whole-word match (with simple plural), so substrings inside other words no longer match
+      // and "car" no longer matches "carry".
+      const re = new RegExp(`(^|[^a-z])${esc(k)}(s|es)?([^a-z]|$)`);
+      const m = re.exec(text);
+      if (m && (at === -1 || m.index < at)) at = m.index;
     }
-    if (hits.length >= max) break;
+    if (at !== -1) scored.push({ rule, at });
   }
+  // Objects appear in the order they are mentioned in the memory.
+  scored.sort((a, b) => a.at - b.at);
+  const hits: Rule[] = scored.slice(0, max).map((s) => s.rule);
   for (const f of FALLBACK) {
     if (hits.length >= max) break;
     if (!hits.includes(f)) hits.push(f);

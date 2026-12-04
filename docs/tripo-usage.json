@@ -1,0 +1,123 @@
+{
+  "runs": [
+    {
+      "at": "2026-12-04T02:30:03.215Z",
+      "assets": [
+        {
+          "id": "mama",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "a1d66cef-0368-4f10-adde-27bae736924b",
+          "credits": 20,
+          "file": "public/models/demo/mama.glb",
+          "prompt": "A heartwarming collectible figurine of a kind Nigerian mother in her 40s, full body standing, warm smile, wearing a colourful ankara wrapper and a matching gele head-tie, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "papa",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "1b5d99c8-bb5f-4599-88c3-5b127209eada",
+          "credits": 20,
+          "file": "public/models/demo/papa.glb",
+          "prompt": "A heartwarming collectible figurine of a gentle Nigerian father in his 50s, full body standing, warm smile, wearing a blue senator-style outfit and a yellow fila cap, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "grandma",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "202ab0cd-4d94-4046-b8f0-cd9d9dfac869",
+          "credits": 20,
+          "file": "public/models/demo/grandma.glb",
+          "prompt": "A heartwarming collectible figurine of a sweet Nigerian grandmother, full body standing, kind smile, glasses, green patterned dress and green head-scarf, holding nothing, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "sister",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "abf984de-06b8-452b-b000-12f0433d13ea",
+          "credits": 20,
+          "file": "public/models/demo/sister.glb",
+          "prompt": "A heartwarming collectible figurine of a cheerful Nigerian teenage girl, full body standing, bright smile, braided hair, purple and yellow ankara dress, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "lunchbox",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "d33c5e57-8918-49cf-91c4-450062be32fa",
+          "credits": 20,
+          "file": "public/models/demo/lunchbox.glb",
+          "prompt": "a small metal school lunch box with a handle, slightly worn, cheerful red and cream colours, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "radio",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "9e7a5954-0c81-4c5f-a553-3543430be688",
+          "credits": 20,
+          "file": "public/models/demo/radio.glb",
+          "prompt": "a retro wooden tabletop radio with round dials and a speaker grille, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "storybook",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "39339e1d-468c-4df8-a274-67f4c850f4a5",
+          "credits": 20,
+          "file": "public/models/demo/storybook.glb",
+          "prompt": "an open storybook with a ribbon bookmark, warm paper pages, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "mango",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "c6ab9630-9202-408d-a4d6-03488a1a689e",
+          "credits": 20,
+          "file": "public/models/demo/mango.glb",
+          "prompt": "a ripe mango with a green leaf, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        },
+        {
+          "id": "umbrella",
+          "feature": "text_to_model",
+          "source": "prompt",
+          "taskId": "5694c4d5-1bb6-4e4c-a300-b01f3c3ed5df",
+          "credits": 20,
+          "file": "public/models/demo/umbrella.glb",
+          "prompt": "a bright open umbrella with a curved wooden handle, colourful panels, stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background"
+        }
+      ],
+      "balanceBefore": 1000,
+      "balanceAfter": 820,
+      "creditsUsed": 180
+    },
+    {
+      "at": "2026-12-04T02:41:53.000Z",
+      "note": "Live end-to-end test on https://setaplace.vercel.app: photo -> figurine (image-to-model) + 2 memory objects (text-to-model). Test photo was a render of the fictional Tripo 'Ada' figurine, not a real person. Outputs copied to Vercel Blob.",
+      "assets": [
+        {
+          "id": "live-test-figurine",
+          "feature": "image_to_model",
+          "taskId": "3c131117-57e9-4b77-bdd6-d0fe2c905bd3",
+          "credits": 30,
+          "file": "https://thvraioqdxvp8nsc.public.blob.vercel-storage.com/models/job_geo9yuo0cp-figurine-job_geo9yuo0cp_0-SZcK2wczFz9WXjpLnPxHTKdiaSDPLJ.glb"
+        },
+        {
+          "id": "live-test-graduation-cap",
+          "feature": "text_to_model",
+          "taskId": "5230db1f-b704-4f80-9e5b-bd48d4ffa6b5",
+          "credits": 20,
+          "file": "https://thvraioqdxvp8nsc.public.blob.vercel-storage.com/models/job_geo9yuo0cp-memory-job_geo9yuo0cp_1-786xfbtqxBrcC3FUeA1zQ34MoJABI9.glb"
+        },
+        {
+          "id": "live-test-umbrella",
+          "feature": "text_to_model",
+          "taskId": "b947a901-7054-4f01-9b12-7a1c7008ee10",
+          "credits": 20,
+          "file": "https://thvraioqdxvp8nsc.public.blob.vercel-storage.com/models/job_geo9yuo0cp-memory-job_geo9yuo0cp_2-HE9V2KBI2HmBUF9JDTx4l4Kk6lyxaZ.glb"
+        }
+      ],
+      "balanceBefore": 820,
+      "balanceAfter": 750,
+      "creditsUsed": 70
+    }
+  ]
+}

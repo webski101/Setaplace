@@ -38,7 +38,7 @@ Browser (R3F scene) ──POST /api/generate──▶ Next.js route ──▶ Tr
         │  polls GET /api/generate?id=…&t=<tripo task ids>          │
         ◀──────────────────────────────────────────────────────────┘
         │  finished GLB → copied to Vercel Blob if BLOB_READ_WRITE_TOKEN is set
-        └── Share: table is deflate-compressed into the URL hash (/t/s#…) — no database needed
+        └── Share: short Vercel Blob link /t/<id> when Blob is connected, else table deflate-compressed into the URL hash (/t/s#…)
 ```
 
 - **Mock mode:** if `TRIPO_API_KEY` is not set, `/api/generate` simulates progress and uses hand-built clay-style preview GLBs (`public/models/placeholder`). The UI clearly labels this "Demo preview (mock)".
@@ -63,6 +63,8 @@ node scripts/generate-demo-assets.mjs --dry-run                   # show plan on
 ```
 
 The script downloads the GLBs into `public/models/demo/` and writes task ids and credits to `docs/tripo-usage.json`. Then set `feature` for each regenerated asset in `src/lib/demo-table.ts` to `image_to_model` or `text_to_model`.
+
+Current state: all 9 demo assets in `public/models/demo/` are real Tripo **text-to-model** outputs (20 credits each, 180 credits ≈ $1.80 total; balance 1000 → 820). They were web-optimised with gltf-transform (meshopt + WebP textures at 1024px), shrinking ~24 MB to ~2.4 MB with no visible quality loss. Original Tripo downloads are kept outside the repo.
 
 `scripts/proc-assets.mjs` rebuilds the preview (placeholder) GLBs.
 

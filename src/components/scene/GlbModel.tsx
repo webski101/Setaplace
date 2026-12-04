@@ -12,9 +12,11 @@ interface Props {
   /** Animate a pop-in when it first appears. */
   popIn?: boolean;
   onLoaded?: () => void;
+  /** Extra yaw (radians) applied around the model's vertical axis, e.g. to face the viewer. */
+  yaw?: number;
 }
 
-function Inner({ url, size, fit = "height", popIn = true, onLoaded }: Props) {
+function Inner({ url, size, fit = "height", popIn = true, onLoaded, yaw = 0 }: Props) {
   const { scene } = useGLTF(url);
   const group = useRef<THREE.Group>(null);
   const t0 = useRef<number | null>(null);
@@ -55,7 +57,7 @@ function Inner({ url, size, fit = "height", popIn = true, onLoaded }: Props) {
 
   return (
     <group ref={group}>
-      <group scale={scale}>
+      <group scale={scale} rotation-y={yaw}>
         <primitive object={cloned} position={offset} />
       </group>
     </group>

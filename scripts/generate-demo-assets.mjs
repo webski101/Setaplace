@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE = process.env.TRIPO_API_BASE || "https://openapi.tripo3d.com/v3";
+const BASE = process.env.TRIPO_API_BASE || "https://openapi.tripo3d.ai/v3";
 const MODEL = process.env.TRIPO_MODEL || "v3.1-20260211";
 const KEY = process.env.TRIPO_API_KEY?.trim();
 const STYLE = "stylized miniature collectible, warm hand-painted clay toy look, soft rounded shapes, plain background";

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { hasBlob, persistJson, readJson } from "@/lib/storage";
+import { findTableUrl, hasBlob, persistJson, readJson } from "@/lib/storage";
 import { newId } from "@/lib/jobs";
 import type { TableData } from "@/lib/types";
 
@@ -15,10 +15,12 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ stored: Boolean(url), id, url });
 }
 
-/** Load a blob-stored table: ?id=<id>&u=<blob url>. */
+/** Load a blob-stored table by short id (?id=<id>) or explicit blob url (?u=<blob url>). */
 export async function GET(req: NextRequest) {
-  const u = req.nextUrl.searchParams.get("u");
-  if (!u) return NextResponse.json({ error: "missing u" }, { status: 400 });
+  let u = req.nextUrl.searchParams.get("u");
+  const id = req.nextUrl.searchParams.get("id");
+  if (!u && id) u = await findTableUrl(id);
+  if (!u) return NextResponse.json({ error: "not found" }, { status: 404 });
   // Only allow reading from Vercel Blob hosts.
   let host = "";
   try {

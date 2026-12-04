@@ -17,6 +17,17 @@ export default function SharedTable({ id }: { id: string }) {
         const t = await paramToTable(hash, id);
         if (t) return setTable(t);
       }
+      if (id && id !== "s") {
+        try {
+          const r = await fetch(`/api/tables?id=${encodeURIComponent(id)}`, { cache: "no-store" });
+          if (r.ok) {
+            const t = (await r.json()) as TableData;
+            if (t && Array.isArray(t.places)) return setTable(t);
+          }
+        } catch {
+          /* fall through to missing */
+        }
+      }
       setMissing(true);
     })();
   }, [id]);

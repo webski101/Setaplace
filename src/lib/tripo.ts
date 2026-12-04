@@ -1,5 +1,5 @@
 /**
- * Minimal Tripo OpenAPI v3 client (https://openapi.tripo3d.com/v3).
+ * Minimal Tripo OpenAPI v3 client (https://openapi.tripo3d.ai/v3).
  * Docs: https://developers.tripo3d.com/en/docs/quick-start
  *
  * Features used by SetAPlace:
@@ -10,7 +10,7 @@
  *  - GET  /account/balance            credit balance (spend tracking)
  */
 
-const BASE = process.env.TRIPO_API_BASE || "https://openapi.tripo3d.com/v3";
+const BASE = process.env.TRIPO_API_BASE || "https://openapi.tripo3d.ai/v3";
 export const TRIPO_MODEL = process.env.TRIPO_MODEL || "v3.1-20260211";
 
 export class TripoError extends Error {

@@ -7,6 +7,7 @@ import type { Place } from "@/lib/types";
 import { placeholderFigurine, placeholderObject } from "@/lib/asset-map";
 import { GlbModel } from "./GlbModel";
 import { TABLE_TOP_Y } from "./Furniture";
+import { tripoYaw } from "@/lib/orientation";
 
 interface Props {
   place: Place;
@@ -157,7 +158,7 @@ export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHove
 
         {/* the person's figurine stands on the table across from their plate, facing outward toward the viewer */}
         <group position={[0, TABLE_TOP_Y, FIGURINE_Z]} rotation-y={0}>
-          <GlbModel url={figUrl} size={0.78} fit="height" fallback={<GlbModel url={placeholderFigurine(place.name)} size={0.78} />} />
+          <GlbModel url={figUrl} size={0.78} fit="height" yaw={tripoYaw(place.figurine.feature)} fallback={<GlbModel url={placeholderFigurine(place.name)} size={0.78} />} />
         </group>
 
         {showLabel && (

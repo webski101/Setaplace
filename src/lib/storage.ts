@@ -1,4 +1,4 @@
-import { put } from "@vercel/blob";
+import { head, put } from "@vercel/blob";
 
 export function hasBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
@@ -36,6 +36,17 @@ export async function persistJson(key: string, data: unknown): Promise<string | 
     allowOverwrite: true,
   });
   return blob.url;
+}
+
+/** Resolve a blob-stored table by its short id (tables/<id>.json). */
+export async function findTableUrl(id: string): Promise<string | null> {
+  if (!hasBlob() || !/^[a-z0-9_]{1,64}$/i.test(id)) return null;
+  try {
+    const meta = await head(`tables/${id}.json`);
+    return meta.url;
+  } catch {
+    return null;
+  }
 }
 
 export async function readJson<T>(url: string): Promise<T | null> {
