@@ -570,6 +570,30 @@ h2,
   .hide-sm {
     display: none;
   }
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .topbar-actions {
+    margin-left: auto;
+    gap: 0.35rem;
+  }
+  .place-label {
+    padding: 0.15rem 0.45rem;
+  }
+  .place-label-name {
+    font-size: 0.8rem;
+  }
+  .place-label-rel {
+    font-size: 0.55rem;
+  }
+  .seat-strip {
+    bottom: 0.7rem;
+  }
+  .memory-card {
+    bottom: 4rem;
+  }
   .brand small {
     display: none;
   }

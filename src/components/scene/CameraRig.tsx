@@ -7,6 +7,11 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { seatAngle, useUI } from "@/lib/store";
 
 const OVERVIEW_POS = new THREE.Vector3(0, 4.3, 6.1);
+
+/** Scale camera distance up on narrow (portrait) screens so the table fits. */
+function aspectScale(aspect: number) {
+  return aspect >= 1.3 ? 1 : Math.min(2.1, 1.3 / Math.max(aspect, 0.4));
+}
 const OVERVIEW_TARGET = new THREE.Vector3(0, 0.7, 0);
 
 export function CameraRig() {
@@ -17,6 +22,7 @@ export function CameraRig() {
   const mode = useUI((s) => s.cameraMode);
   const introDone = useUI((s) => s.introDone);
 
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   const goalPos = useRef(OVERVIEW_POS.clone());
   const goalTarget = useRef(OVERVIEW_TARGET.clone());
   const animating = useRef(true);
@@ -35,7 +41,9 @@ export function CameraRig() {
       goalTarget.current = OVERVIEW_TARGET.clone();
     }
     animating.current = true;
-  }, [selectedId, table.places]);
+    const k = aspectScale(aspect);
+    goalPos.current = goalTarget.current.clone().add(goalPos.current.clone().sub(goalTarget.current).multiplyScalar(k));
+  }, [selectedId, table.places, aspect]);
 
   useEffect(() => {
     if (controls.current) controls.current.autoRotate = mode === "tour";
@@ -50,7 +58,8 @@ export function CameraRig() {
     const c = controls.current;
     if (!c) return;
     if (!introDone) {
-      camera.position.lerp(new THREE.Vector3(0, 4.6, 7.0), 1 - Math.pow(0.25, dt));
+      const intro = OVERVIEW_TARGET.clone().add(new THREE.Vector3(0, 4.6, 7.0).sub(OVERVIEW_TARGET).multiplyScalar(aspectScale(aspect)));
+      camera.position.lerp(intro, 1 - Math.pow(0.25, dt));
       c.target.lerp(OVERVIEW_TARGET, 1 - Math.pow(0.25, dt));
       c.update();
       return;
