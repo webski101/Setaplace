@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import type { TableData } from "./types";
+import { MAX_SEATS } from "./demo-table";
 
 export type CameraMode = "orbit" | "tour";
 
@@ -41,8 +42,6 @@ export const useUI = create<UIState>((set) => ({
   setIntroDone: (introDone) => set({ introDone }),
   setShareOpen: (shareOpen) => set({ shareOpen }),
 }));
-
-import { MAX_SEATS } from "./demo-table";
 
 /**
  * Number of slots around the table: the occupied places plus up to 2 empty
