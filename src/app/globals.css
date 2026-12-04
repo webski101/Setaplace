@@ -289,6 +289,7 @@ h2,
   white-space: nowrap;
   backdrop-filter: blur(6px);
   transition: transform 0.2s;
+  translate: var(--label-dx, 0px) var(--label-shift, 0px);
 }
 .place-label.is-selected {
   transform: scale(1.12);
@@ -607,4 +608,38 @@ h2,
   .credit {
     display: none;
   }
+}
+
+.task-foot {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.task-id {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 243, 226, 0.18);
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.task-id code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  user-select: all;
+}
+.task-id-label,
+.task-id-copy {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
 }

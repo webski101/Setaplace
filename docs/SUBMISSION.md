@@ -16,7 +16,15 @@ SetAPlace is a shareable 3D gratitude dinner table. You choose someone you're th
 
 **Links:**
 - Live demo: https://setaplace.vercel.app
-- Public repo: <to be added once the GitHub repo is created>
+- Public repo: https://github.com/webski101/setaplace
 - Demo video: <VIDEO_URL>
+- Shared table from the demo video (family + Uncle Tunde, added live): https://setaplace.vercel.app/t/e43j5ih01z
+
+**Tripo task ids from the demo video's live generation (Uncle Tunde):**
+- Figurine (image-to-model): `2c7c564e-a847-47fc-a14b-2b139a908971`
+- Savings tin (text-to-model): `6b3c6b38-94d7-4057-ab11-0e9b866d7655`
+- Bicycle (text-to-model): `703fd729-538c-4ab6-8f82-b36d90d14cec`
+
+The 9 pre-built family-table assets are listed with their task ids in `docs/tripo-usage.json`.
 
 **Team:** solo — Chisom Mmadubuike

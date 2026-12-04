@@ -1,13 +1,21 @@
 "use client";
+import "../SilenceThreeDeprecations";
 import { Suspense, useMemo } from "react";
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { declutterLabels } from "./labelDeclutter";
 import { ContactShadows } from "@react-three/drei";
 import { seatAngle, slotCount, useUI } from "@/lib/store";
 import { MAX_SEATS } from "@/lib/demo-table";
 import { CameraRig } from "./CameraRig";
 import { Centerpiece, Chair, DiningTable, Room } from "./Furniture";
 import { PlaceSetting } from "./PlaceSetting";
+
+/** Runs after drei's Html has positioned the labels for this frame. */
+function LabelDeclutter() {
+  useFrame((_, dt) => declutterLabels(Math.min(dt, 0.1)));
+  return null;
+}
 
 function EmptySeatMarker({ angle }: { angle: number }) {
   const setPanelOpen = useUI((s) => s.setPanelOpen);
@@ -93,6 +101,7 @@ function Contents() {
               onHover={(h) => useUI.getState().hover(h ? p.id : null)}
               showLabel={labels && !selectedId}
               labelLift={0}
+              order={i}
             />
             <Chair angle={a} color={p.color} />
           </group>
@@ -107,6 +116,7 @@ function Contents() {
 
       <ContactShadows position={[0, 0.01, 0]} opacity={0.55} scale={14} blur={2.4} far={4} />
       <CameraRig />
+      <LabelDeclutter />
     </>
   );
 }
@@ -115,7 +125,7 @@ export default function TableScene() {
   const select = useUI((s) => s.select);
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={[1, 1.75]}
       camera={{ position: [0, 9, 12], fov: 40, near: 0.1, far: 60 }}
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}

@@ -157,6 +157,7 @@ export function ShareDialog({ open, onClose }: { open: boolean; onClose: () => v
   const table = useUI((s) => s.table);
   const [url, setUrl] = useState("");
   const [copied, setCopied] = useState(false);
+  const [storedInBlob, setStoredInBlob] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -168,7 +169,10 @@ export function ShareDialog({ open, onClose }: { open: boolean; onClose: () => v
       try {
         const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(table) });
         const j = await r.json();
-        if (j.stored && j.id) link = `${location.origin}/t/${j.id}`;
+        if (j.stored && j.id) {
+          link = `${location.origin}/t/${j.id}`;
+          if (!cancelled) setStoredInBlob(true);
+        } else if (!cancelled) setStoredInBlob(false);
       } catch {
         /* fall back to hash link */
       }
@@ -207,7 +211,9 @@ export function ShareDialog({ open, onClose }: { open: boolean; onClose: () => v
           </button>
         </div>
         <p className="fineprint">
-          The whole table is stored inside the link itself, so it works without an account.
+          {storedInBlob
+            ? "This short link opens the table saved in SetAPlace's cloud storage (Vercel Blob). No account needed."
+            : "The whole table is stored inside the link itself, so it works without an account."}
         </p>
       </div>
     </div>

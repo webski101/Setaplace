@@ -299,7 +299,7 @@ export function GeneratePanel({ live }: { live: boolean }) {
                   </div>
                   <div className="task-foot">
                     <span>{t.status === "success" ? "Done" : t.status === "failed" ? "Failed" : `${t.progress}%`}</span>
-                    {t.tripoTaskId && <code title="Tripo task id">{t.tripoTaskId.slice(0, 8)}…</code>}
+                    {t.tripoTaskId && <TaskId id={t.tripoTaskId} />}
                     {typeof t.credits === "number" && <span>{t.credits} credits</span>}
                   </div>
                   {t.prompt && <p className="task-prompt">Prompt: “{t.prompt.split(", stylized")[0]}”</p>}
@@ -339,5 +339,30 @@ export function GeneratePanel({ live }: { live: boolean }) {
         )}
       </aside>
     </div>
+  );
+}
+
+/** Full Tripo task id, wrapping if needed; click to copy. */
+function TaskId({ id }: { id: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className="task-id"
+      title="Tripo task id — click to copy"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(id);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        } catch {
+          /* clipboard unavailable */
+        }
+      }}
+    >
+      <span className="task-id-label">Task ID</span>
+      <code>{id}</code>
+      <span className="task-id-copy">{copied ? "copied ✓" : "copy"}</span>
+    </button>
   );
 }

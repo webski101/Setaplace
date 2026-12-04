@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
@@ -8,6 +8,7 @@ import { placeholderFigurine, placeholderObject } from "@/lib/asset-map";
 import { GlbModel } from "./GlbModel";
 import { TABLE_TOP_Y } from "./Furniture";
 import { tripoYaw } from "@/lib/orientation";
+import { registerLabel } from "./labelDeclutter";
 
 interface Props {
   place: Place;
@@ -18,6 +19,8 @@ interface Props {
   onHover: (h: boolean) => void;
   showLabel: boolean;
   labelLift?: number;
+  /** Seat index around the table (tie-breaker for label stacking). */
+  order?: number;
 }
 
 const FIGURINE_Z = 0.66;
@@ -51,7 +54,7 @@ function Cutlery({ x, flip = false }: { x: number; flip?: boolean }) {
  *  - plate in the middle with memory objects
  *  - the person's figurine standing behind the plate near the table edge
  */
-export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHover, showLabel, labelLift = 0 }: Props) {
+export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHover, showLabel, labelLift = 0, order = 0 }: Props) {
   const glow = useRef<THREE.Mesh>(null);
   const glowMat = useRef<THREE.MeshBasicMaterial>(null);
 
@@ -62,6 +65,18 @@ export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHove
       glowMat.current.opacity = THREE.MathUtils.lerp(glowMat.current.opacity, target * pulse * 1.6, 0.1);
     }
   });
+
+  // drei <Html> renders its children into a separate React root a tick later, so a
+  // passive effect can run before the label exists. A callback ref registers it
+  // exactly when it mounts.
+  const unregisterLabel = useRef<(() => void) | null>(null);
+  const labelRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      unregisterLabel.current?.();
+      unregisterLabel.current = el ? registerLabel(place.id, el, order) : null;
+    },
+    [place.id, order],
+  );
 
   const figUrl = place.figurine.url;
   const objects = place.objects.filter((o) => o.asset?.url);
@@ -163,7 +178,7 @@ export function PlaceSetting({ place, angle, selected, hovered, onSelect, onHove
 
         {showLabel && (
           <Html position={[0, TABLE_TOP_Y + 1.3 + labelLift, FIGURINE_Z]} center distanceFactor={6} zIndexRange={[12, 0]} style={{ pointerEvents: "none" }}>
-            <div className={`place-label ${selected ? "is-selected" : ""}`} style={{ borderColor: place.color }}>
+            <div ref={labelRef} className={`place-label ${selected ? "is-selected" : ""}`} style={{ borderColor: place.color }}>
               <span className="place-label-name">{place.name}</span>
               <span className="place-label-rel">{place.relation}</span>
             </div>
