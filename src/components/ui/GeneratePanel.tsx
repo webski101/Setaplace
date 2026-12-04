@@ -25,6 +25,8 @@ interface JobView {
   status: string;
   tasks: TaskView[];
   packed: string;
+  memory?: string;
+  createdAt: number;
 }
 
 const RELATIONS = ["mother", "father", "grandmother", "grandfather", "sister", "brother", "friend", "teacher", "uncle", "aunt", "partner", "mentor"];
@@ -162,6 +164,10 @@ export function GeneratePanel({ live }: { live: boolean }) {
         try {
           const q = new URLSearchParams({ id: data.id });
           if (data.packed) q.set("t", data.packed);
+          else {
+            q.set("s", String(data.createdAt));
+            q.set("m", memory);
+          }
           const r = await fetch(`/api/generate?${q}`);
           if (!r.ok) return;
           const j: JobView = await r.json();

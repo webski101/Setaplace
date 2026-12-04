@@ -109,6 +109,36 @@ export async function GET(req: NextRequest) {
 
   if (!job) {
     const packed = req.nextUrl.searchParams.get("t");
+    const started = Number(req.nextUrl.searchParams.get("s"));
+    if (!packed && started > 0) {
+      // Mock job on a different serverless instance: rebuild it from the start time in the URL.
+      const objects = deriveMemoryObjects(req.nextUrl.searchParams.get("m") || "", 2);
+      const tasks: JobTask[] = [
+        { id: `${id}_fig`, kind: "figurine", label: "Figurine", prompt: "", feature: "mock", status: "queued", progress: 0 },
+        ...objects.map<JobTask>((o, i) => ({
+          id: `${id}_obj${i}`,
+          kind: "memory",
+          label: o.label,
+          prompt: o.prompt,
+          feature: "mock",
+          status: "queued",
+          progress: 0,
+        })),
+      ];
+      job = {
+        id,
+        mode: "mock",
+        status: "queued",
+        tasks,
+        createdAt: started,
+        input: { name: "", relation: "", memory: "", hasPhoto: false },
+      };
+      jobs.set(id, job);
+    }
+  }
+
+  if (!job) {
+    const packed = req.nextUrl.searchParams.get("t");
     if (!packed || !hasTripoKey()) return NextResponse.json({ error: "Unknown job" }, { status: 404 });
     const tasks: JobTask[] = packed.split(",").map((part, i) => {
       const [tripoTaskId, kind, label] = part.split(":");
@@ -192,6 +222,7 @@ function publicJob(job: GenerationJob) {
       credits: t.credits,
       error: t.error,
     })),
+    memory: job.input.memory,
     packed: job.tasks
       .filter((t) => t.tripoTaskId)
       .map((t) => `${t.tripoTaskId}:${t.kind}:${encodeURIComponent(t.label)}`)
